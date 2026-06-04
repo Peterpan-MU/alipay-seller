@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卓远企业管理咨询</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #1a1a2e; }
+
+  /* 导航 */
+  nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; z-index: 100; border-bottom: 1px solid #eee; }
+  .logo { font-size: 18px; font-weight: 700; color: #1a1a2e; letter-spacing: 1px; }
+  .nav-links a { margin-left: 32px; text-decoration: none; color: #555; font-size: 14px; }
+  .nav-links a:hover { color: #2563eb; }
+
+  /* Hero */
+  .hero { min-height: 100vh; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 100px 24px 60px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 56px); color: #fff; line-height: 1.3; margin-bottom: 20px; }
+  .hero h1 span { color: #60a5fa; }
+  .hero p { font-size: 18px; color: #94a3b8; max-width: 560px; margin: 0 auto 40px; line-height: 1.8; }
+  .btn { display: inline-block; padding: 14px 36px; background: #2563eb; color: #fff; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 500; transition: background 0.2s; }
+  .btn:hover { background: #1d4ed8; }
+  .btn-ghost { margin-left: 16px; background: transparent; border: 1px solid rgba(255,255,255,0.4); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+  /* 服务 */
+  section { padding: 80px 48px; }
+  .section-title { text-align: center; font-size: 28px; font-weight: 700; margin-bottom: 48px; }
+  .section-title span { color: #2563eb; }
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto; }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 32px 24px; text-align: center; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .card-icon { font-size: 36px; margin-bottom: 16px; }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p { font-size: 14px; color: #64748b; line-height: 1.7; }
+
+  /* 价格 */
+  .pricing { background: #f1f5f9; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+  .plan { background: #fff; border-radius: 10px; padding: 32px 24px; text-align: center; border: 2px solid #e2e8f0; }
+  .plan.featured { border-color: #2563eb; position: relative; }
+  .plan.featured::before { content: "推荐"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #2563eb; color: #fff; font-size: 12px; padding: 2px 12px; border-radius: 20px; }
+  .plan h3 { font-size: 16px; margin-bottom: 8px; color: #64748b; }
+  .price { font-size: 36px; font-weight: 700; color: #1a1a2e; margin: 12px 0; }
+  .price span { font-size: 15px; font-weight: 400; color: #94a3b8; }
+  .plan ul { list-style: none; margin: 20px 0 28px; text-align: left; }
+  .plan ul li { font-size: 14px; color: #475569; padding: 5px 0; }
+  .plan ul li::before { content: "✓ "; color: #2563eb; font-weight: 700; }
+  .plan .btn { width: 100%; text-align: center; }
+
+  /* 联系 */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 800px; margin: 0 auto; }
+  .contact-info h3 { font-size: 20px; margin-bottom: 20px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+  .contact-item .icon { font-size: 20px; margin-top: 2px; }
+  .contact-item p { font-size: 14px; color: #475569; line-height: 1.6; }
+  form { display: flex; flex-direction: column; gap: 14px; }
+  input, textarea { padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; outline: none; width: 100%; }
+  input:focus, textarea:focus { border-color: #2563eb; }
+  textarea { height: 100px; resize: vertical; }
+  form .btn { border: none; cursor: pointer; font-size: 15px; }
+
+  /* 页脚 */
+  footer { background: #1a1a2e; color: #94a3b8; text-align: center; padding: 32px; font-size: 13px; }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">卓远咨询</div>
+  <div class="nav-links">
+    <a href="#services">服务</a>
+    <a href="#pricing">收费</a>
+    <a href="#contact">联系我们</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>专业<span>企业管理咨询</span><br>助力企业持续增长</h1>
+    <p>为中小企业提供战略规划、组织优化、运营提升全方位管理咨询服务，帮助企业突破瓶颈、实现跨越式发展。</p>
+    <a href="#contact" class="btn">预约咨询</a>
+    <a href="#services" class="btn btn-ghost">了解服务</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-title">我们的<span>核心服务</span></div>
+  <div class="services">
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>战略规划</h3>
+      <p>市场分析、竞争定位、中长期战略制定，帮助企业明确发展方向。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <h3>组织优化</h3>
+      <p>组织架构设计、岗位职责梳理、绩效体系搭建，提升组织效能。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>运营提升</h3>
+      <p>流程再造、成本管控、供应链优化，降本增效实现精益运营。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>增长咨询</h3>
+      <p>产品定价、渠道拓展、客户运营，驱动营收持续健康增长。</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="section-title">透明<span>收费标准</span></div>
+  <div class="plans">
+    <div class="plan">
+      <h3>单次咨询</h3>
+      <div class="price">¥500<span>/次</span></div>
+      <ul>
+        <li>60 分钟深度咨询</li>
+        <li>问题诊断报告</li>
+        <li>行动建议清单</li>
+      </ul>
+      <a href="#contact" class="btn" style="background:#64748b">立即预约</a>
+    </div>
+    <div class="plan featured">
+      <h3>月度顾问</h3>
+      <div class="price">¥3,800<span>/月</span></div>
+      <ul>
+        <li>每周一次咨询（4次）</li>
+        <li>专项课题研究</li>
+        <li>随时微信答疑</li>
+        <li>月度管理报告</li>
+      </ul>
+      <a href="#contact" class="btn">立即咨询</a>
+    </div>
+    <div class="plan">
+      <h3>项目定制</h3>
+      <div class="price" style="font-size:24px">按需<span> 报价</span></div>
+      <ul>
+        <li>战略/组织专项项目</li>
+        <li>驻场辅导支持</li>
+        <li>成果交付保障</li>
+      </ul>
+      <a href="#contact" class="btn" style="background:#64748b">联系洽谈</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">联系<span>我们</span></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>期待与您合作</h3>
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <p>中国大陆地区<br>线上咨询全国可服务</p>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📧</span>
+        <p>发送预约请求<br>24小时内回复确认</p>
+      </div>
+      <div class="contact-item">
+        <span class="icon">⏰</span>
+        <p>工作日 09:00 – 18:00<br>紧急情况可提前预约</p>
+      </div>
+    </div>
+    <form onsubmit="alert('感谢您的咨询请求，我们将在24小时内与您联系！');return false;">
+      <input type="text" placeholder="您的姓名 *" required>
+      <input type="tel" placeholder="联系电话 *" required>
+      <input type="text" placeholder="公司名称">
+      <textarea placeholder="请简述您的咨询需求..."></textarea>
+      <button type="submit" class="btn">提交预约</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 卓远企业管理咨询 &nbsp;|&nbsp; 专注企业成长，共创持续价值</p>
+</footer>
+
+</body>
+</html>
